@@ -16,7 +16,7 @@ You give the app a snapshot of your attendance for a subject: the date it is val
 
 ## Requirements
 
-* \- Java: JDK 26`
+* \- Java: JDK 25`
 * IDE: Eclipse (any IDE or the command line also works)
 
 ## How to run
