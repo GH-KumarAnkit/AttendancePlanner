@@ -56,7 +56,9 @@ public class AttendanceTracker {
 		LocalDate start = sub.getAsOfDate().plusDays(1);
 
 		int remainingClasses = ClassSchedule.countClasses(start, eventDate, sub.getName());
-		return AttendancePredictor.predict(sub, remainingClasses, goal);
+		int estimatedTotalSemesterClasses = ClassSchedule.countClasses(ClassSchedule.getSemStart(),
+				ClassSchedule.getSemEnd(), sub.getName());
+		return AttendancePredictor.predict(sub, remainingClasses, goal, estimatedTotalSemesterClasses);
 
 	}
 }

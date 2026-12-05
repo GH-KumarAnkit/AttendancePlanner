@@ -198,6 +198,7 @@
   .chip { padding: 12px 14px; border-radius: 14px; background: var(--field); border: 1px solid var(--field-edge); }
   .chip small { display: block; margin-bottom: 3px; font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--muted); }
   .chip b { font-size: 17px; }
+  .note { margin-top: 14px; font-size: 12px; color: var(--muted); }
 
   .err { margin-top: 14px; padding: 18px 20px; border-radius: 16px; background: var(--bad-bg);
          color: var(--bad-text); font-weight: 600; font-size: 16px; line-height: 1.4; }
@@ -432,6 +433,8 @@
     const att   = grab(/Total classes attended:\s*(\d+)/i, text);
     const asof  = grab(/As of date:\s*([\d-]+)/i, text);
     const ev    = grab(/Event Date:\s*([\d-]+)/i, text);
+    const semTotal  = grab(/Estimated classes in the semester\*?:\s*(\d+)/i, text);
+    const semAttend = grab(/Estimated classes to attend in the semester\*?:\s*(\d+)/i, text);
 
     // If the wording ever changes, fall back to a plain list instead of breaking
     if (cur === null || goal === null || best === null || rem === null) { renderPlain(box, text); return; }
@@ -450,6 +453,11 @@
     box.innerHTML = `
       <div style="--i:0"><span class="badge ${ok ? 'good' : 'bad'}">${ok ? 'Goal is achievable' : 'Goal is out of reach'}</span></div>
 
+      <div class="chips" style="--i:1; margin-top:18px">
+        <div class="chip"><small>Est. classes in semester*</small><b>${semTotal || '-'}</b></div>
+        <div class="chip"><small>Est. classes to attend*</small><b>${semAttend || '-'}</b></div>
+      </div>
+      <p class="note" style="--i:1">* Estimates for the whole semester; actual numbers may differ due to extra classes or unannounced holidays.</p>
       <div class="stats" style="--i:1">
         <div class="stat"><div class="stat-num" data-count="${stat1.n}" data-dec="${stat1.dec}" data-suf="${stat1.suf}">0</div>
           <div class="stat-label">${stat1.label}</div></div>

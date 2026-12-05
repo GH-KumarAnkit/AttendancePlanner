@@ -12,25 +12,32 @@ public class Prediction {
 	private final boolean goalAchievable;
 
 	private final double goal;
-	
+
+	private final int estimatedTotalSemesterClasses;
 
 	/**
 	 * Creates an immutable prediction result.
 	 * 
-	 * @param remainingClasses   Total number of classes left until an event or a
-	 *                           specific date
+	 * @param estimatedTotalSemesterClasses Total estimated number of classes in a
+	 *                                      semester for a subject
+	 * @param remainingClasses              Total number of classes left until an
+	 *                                      event or a
+	 *                                      specific date
 	 * 
-	 * @param mustAttend         Total number of classes that must be attended in
-	 *                           order to reach the desired goal, but if
-	 *                           unachievable it'll hold the remaining number of
-	 *                           classes for the best possible result
+	 * @param mustAttend                    Total number of classes that must be
+	 *                                      attended in
+	 *                                      order to reach the desired goal, but if
+	 *                                      unachievable it'll hold the remaining
+	 *                                      number of
+	 *                                      classes for the best possible result
 	 * 
-	 * @param bestCasePercentage Stores the best case scenario
+	 * @param bestCasePercentage            Stores the best case scenario
 	 * 
-	 * @param canAchieveGoal     whether one can achieve their desired goal or not
+	 * @param canAchieveGoal                whether one can achieve their desired
+	 *                                      goal or not
 	 */
 	public Prediction(int remainingClasses, int mustAttend, double bestCasePercentage, boolean canAchieveGoal,
-			double goal) {
+			double goal, int estimatedTotalSemesterClasses) {
 		this.remainingClasses = remainingClasses;
 		this.mustAttend = mustAttend;
 
@@ -38,6 +45,16 @@ public class Prediction {
 		this.goalAchievable = canAchieveGoal;
 
 		this.goal = goal;
+
+		this.estimatedTotalSemesterClasses = estimatedTotalSemesterClasses;
+	}
+
+	public int getEstimatedTotalSemesterClasses() {
+		return estimatedTotalSemesterClasses;
+	}
+
+	public int getEstimatedClassesToAttend() {
+		return (int) Math.ceil(estimatedTotalSemesterClasses * goal / 100);
 	}
 
 	public int getRemainingClasses() {
