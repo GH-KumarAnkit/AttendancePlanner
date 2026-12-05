@@ -1,6 +1,7 @@
 package attendanceplanner.logic;
 
 import attendanceplanner.exceptions.InvalidPredictionInputException;
+import attendanceplanner.exceptions.InvalidScheduleException;
 import attendanceplanner.model.Prediction;
 import attendanceplanner.model.Subject;
 
@@ -30,8 +31,10 @@ public class AttendancePredictor {
 	 *                                         there are no classes at all
 	 * @return a Prediction object that contains the future planning of the subject
 	 *         attendance
+	 * @throws InvalidScheduleException
 	 */
-	public static Prediction predict(Subject subject, int remainingClasses, double goalAttendance)
+	public static Prediction predict(Subject subject, int remainingClasses, double goalAttendance,
+			int estimatedTotalSemesterClasses)
 			throws InvalidPredictionInputException {
 
 		validateGoal(goalAttendance);
@@ -62,17 +65,20 @@ public class AttendancePredictor {
 		if (b >= x) {
 
 			// Already at or above the target: no more classes need to be attended
-			return new Prediction(remainingClasses, 0, bestPossibleAttendance, true, goalAttendance);
+			return new Prediction(remainingClasses, 0, bestPossibleAttendance, true, goalAttendance,
+					estimatedTotalSemesterClasses);
 
 		} else if ((x - b) > remainingClasses) {
 
 			// Even attending every remaining class isn't enough to reach the target
-			return new Prediction(remainingClasses, remainingClasses, bestPossibleAttendance, false, goalAttendance);
+			return new Prediction(remainingClasses, remainingClasses, bestPossibleAttendance, false, goalAttendance,
+					estimatedTotalSemesterClasses);
 
 		} else {
 
 			// Reachable: attend x - b of the remaining classes, the rest can be missed
-			return new Prediction(remainingClasses, (x - b), bestPossibleAttendance, true, goalAttendance);
+			return new Prediction(remainingClasses, (x - b), bestPossibleAttendance, true, goalAttendance,
+					estimatedTotalSemesterClasses);
 		}
 	}
 }

@@ -22,10 +22,13 @@ public class PrintPrediction {
 	public static void print(Subject sub, Prediction prediction, LocalDate eventDate) {
 
 		System.out.println("Subject: " + sub.getName());
+		System.out.println("\t\tEstimated classes in the semester*: " + prediction.getEstimatedTotalSemesterClasses());
+		System.out.println("\t\tEstimated classes to attend in the semester*: " + prediction.getEstimatedClassesToAttend());
+		System.out.println("\t\t* Estimates for the whole semester; actual numbers may differ due to extra classes or unannounced holidays.\n");
 		System.out.println("\tAs of date: " + sub.getAsOfDate() + " :");
 		System.out.println("\t\tTotal classes held: " + sub.getTotalClassesHeld());
 		System.out.println("\t\tTotal classes attended: " + sub.getCurrentAttendance());
-		System.out.printf("\t\tCurrent attendance: %.2f%%\n", sub.percentage());
+		System.out.printf("\t\tCurrent attendance: %.2f%%\n\n", sub.percentage());
 
 		System.out.print("\tEvent Date: " + eventDate + ",\t");
 		System.out.printf("Goal attendance: %.2f%%\n", prediction.getGoal());
@@ -42,6 +45,6 @@ public class PrintPrediction {
 		}
 
 		System.out.print(
-				"\n-------------------------------------------------------------------------------------------------------\n");
+				"\n------------------------------------------------------------------------------------------------\n");
 	}
 }
